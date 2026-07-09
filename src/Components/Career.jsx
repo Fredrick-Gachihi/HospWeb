@@ -1,121 +1,88 @@
-import React from "react";
+import { useState } from "react";
 
 const jobs = [
-  {
-    title: "Registered Nurse (RN)",
-    type: "Full-time",
-    desc: "Provide patient care, monitor health conditions, and support doctors in treatment plans.",
-  },
-  {
-    title: "Medical Doctor (General Physician)",
-    type: "Full-time",
-    desc: "Diagnose and treat patients, prescribe medication, and manage overall health care.",
-  },
-  {
-    title: "Hospital Receptionist",
-    type: "Full-time",
-    desc: "Handle patient registration, appointments, and front desk operations.",
-  },
-  {
-    title: "Lab Technician",
-    type: "Full-time",
-    desc: "Conduct medical tests, analyze samples, and support diagnosis processes.",
-  },
-  {
-    title: "Pharmacist",
-    type: "Full-time",
-    desc: "Dispense medication, advise patients, and ensure safe drug usage.",
-  },
-  {
-    title: "Emergency Medical Technician (EMT)",
-    type: "Shift-based",
-    desc: "Respond to emergency calls and provide urgent medical assistance.",
-  },
+  { title: "Registered Nurse (RN)", type: "Full-time", desc: "Provide patient care, monitor health conditions, and support doctors in treatment plans." },
+  { title: "Medical Doctor (General Physician)", type: "Full-time", desc: "Diagnose and treat patients, prescribe medication, and manage overall health care." },
+  { title: "Hospital Receptionist", type: "Full-time", desc: "Handle patient registration, appointments, and front desk operations." },
+  { title: "Lab Technician", type: "Full-time", desc: "Conduct medical tests, analyze samples, and support diagnosis processes." },
+  { title: "Pharmacist", type: "Full-time", desc: "Dispense medication, advise patients, and ensure safe drug usage." },
+  { title: "Emergency Medical Technician (EMT)", type: "Shift-based", desc: "Respond to emergency calls and provide urgent medical assistance." },
 ];
 
 const benefits = [
-  {
-    title: "24/7 Hospital Support",
-    desc: "Work in a fully equipped modern healthcare environment.",
-  },
-  {
-    title: "Medical Insurance",
-    desc: "Full health coverage for you and your immediate family.",
-  },
-  {
-    title: "Career Growth",
-    desc: "Training, certifications, and promotion opportunities in healthcare.",
-  },
+  { title: "24/7 hospital support", desc: "Work in a fully equipped modern healthcare environment." },
+  { title: "Medical insurance", desc: "Full health coverage for you and your immediate family." },
+  { title: "Career growth", desc: "Training, certifications, and promotion opportunities in healthcare." },
 ];
 
 const Career = () => {
+  const [openIndex, setOpenIndex] = useState(null);
+  const toggleOpen = (index) => setOpenIndex(openIndex === index ? null : index);
+
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-indigo-950 to-black text-white px-6 py-20">
-
-      {/* HERO */}
-      <div className="text-center mb-20">
-        <h1 className="text-5xl font-bold">Hospital Careers</h1>
-        <p className="text-white/60 mt-4 max-w-2xl mx-auto">
-          Join our healthcare team and make a real difference in patients' lives
-          through compassionate and professional medical care.
-        </p>
+    <div className="page">
+      <div className="page-hero">
+        <h1>Hospital careers</h1>
+        <p>Join our healthcare team and make a real difference in patients' lives through compassionate and professional medical care.</p>
       </div>
 
-      {/* JOBS GRID */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+      <div style={{ display: "flex", flexDirection: "column", gap: "16px", maxWidth: "800px", margin: "0 auto" }}>
+        {jobs.map((job, i) => {
+          const isOpen = openIndex === i;
+          return (
+            <div key={i} className="card" style={{ padding: 0, overflow: "hidden" }}>
+              <button
+                onClick={() => toggleOpen(i)}
+                style={{
+                  width: "100%",
+                  display: "flex",
+                  alignItems: "flex-start",
+                  justifyContent: "space-between",
+                  padding: "20px 24px",
+                  background: "transparent",
+                  border: "none",
+                  cursor: "pointer",
+                  textAlign: "left",
+                  color: "inherit",
+                }}
+              >
+                <div>
+                  <h3 style={{ margin: 0 }}>{job.title}</h3>
+                  <span style={{ fontSize: "12px", color: "var(--text-muted)" }}>{job.type}</span>
+                </div>
+                <span style={{ fontSize: "18px", color: "var(--accent)", width: "18px", textAlign: "center", flexShrink: 0 }}>
+                  {isOpen ? "−" : "+"}
+                </span>
+              </button>
 
-        {jobs.map((job, i) => (
-          <div
-            key={i}
-            className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-6 hover:-translate-y-2 transition overflow-hidden group"
-          >
-            {/* glow effect */}
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-20 bg-gradient-to-r from-blue-500 to-purple-500 transition" />
-
-            <h3 className="text-xl font-semibold text-blue-300">
-              {job.title}
-            </h3>
-
-            <span className="text-xs text-white/50">{job.type}</span>
-
-            <p className="text-white/70 text-sm mt-3 leading-relaxed">
-              {job.desc}
-            </p>
-
-            <button className="mt-5 px-4 py-2 bg-white/10 border border-white/20 rounded-lg hover:bg-white/20 transition text-sm">
-              Apply Now
-            </button>
-          </div>
-        ))}
-
+              {isOpen && (
+                <div style={{ padding: "0 24px 20px" }}>
+                  <p style={{ fontSize: "14px", color: "var(--text-muted)", lineHeight: 1.6, margin: "0 0 16px" }}>
+                    {job.desc}
+                  </p>
+                  <button className="btn btn-primary">Apply now</button>
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
 
-      {/* BENEFITS */}
-      <div className="mt-28 text-center">
-        <h2 className="text-3xl font-bold mb-10">Why Work With Us</h2>
-
-        <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-
+      <div style={{ marginTop: "96px", maxWidth: "1100px", marginLeft: "auto", marginRight: "auto" }}>
+        <h2 className="section-title">Why work with us</h2>
+        <div className="grid">
           {benefits.map((b, i) => (
-            <div
-              key={i}
-              className="bg-white/10 border border-white/20 rounded-xl p-6 backdrop-blur-md"
-            >
-              <h3 className="text-blue-300 font-semibold mb-2">
-                {b.title}
-              </h3>
-              <p className="text-white/70 text-sm">{b.desc}</p>
+            <div key={i} className="card">
+              <h3>{b.title}</h3>
+              <p>{b.desc}</p>
             </div>
           ))}
-
         </div>
       </div>
 
-      {/* FOOTER */}
-      <div className="text-center mt-28 text-white/40 text-sm">
+      <div style={{ textAlign: "center", marginTop: "96px", color: "var(--text-muted)", fontSize: "13px" }}>
         © 2026 Hospital Careers — Caring for lives, building futures.
       </div>
-
     </div>
   );
 };

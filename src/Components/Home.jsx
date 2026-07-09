@@ -15,17 +15,13 @@ export default function Home() {
       if (typing) {
         setTypedText(fullText.slice(0, i));
         i++;
-
-        // finished typing
         if (i > fullText.length) {
           typing = false;
-
-          // ⏸ pause BEFORE restarting
           setTimeout(() => {
             i = 0;
             setTypedText("");
             typing = true;
-          }, 3000); // 👈 pause duration (3 seconds)
+          }, 3000);
         }
       }
     }, 95);
@@ -35,59 +31,55 @@ export default function Home() {
 
   return (
     <div
-      className="relative w-full min-h-screen bg-cover bg-center"
-      style={{ backgroundImage: `url(${bg})` }}
+      style={{
+        position: "relative",
+        width: "100%",
+        minHeight: "100vh",
+        backgroundImage: `url(${bg})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
     >
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black/50" />
+      <div style={{ position: "absolute", inset: 0, background: "rgba(27, 42, 46, 0.55)" }} />
 
-      <div className="relative pt-28 px-6 md:px-12 lg:px-20 z-10">
-
-        {/* Top Row */}
-        <div className="flex justify-between items-start">
-
-          <div className="max-w-md">
-            <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-5 shadow-xl">
-              <p className="text-white/90 text-sm md:text-base leading-relaxed">
-                Providing world-class medical care with compassion, precision,
-                and advanced technology. Your health is our highest priority.
-              </p>
-            </div>
+      <div style={{ position: "relative", paddingTop: "112px", padding: "112px 24px 0", zIndex: 10 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "16px" }}>
+          <div style={{ maxWidth: "420px", background: "rgba(255,255,255,0.95)", borderRadius: "12px", padding: "20px" }}>
+            <p style={{ color: "#1b2a2e", fontSize: "14px", lineHeight: 1.6, margin: 0 }}>
+              Providing world-class medical care with compassion, precision, and advanced technology. Your health is our highest priority.
+            </p>
           </div>
 
-          <div className="flex gap-3">
-            <button className="px-6 py-2 rounded-full bg-blue-600 text-white text-sm font-medium shadow-lg hover:bg-blue-700 transition">
-              Book Appointment
-            </button>
-
-            <button className="px-6 py-2 rounded-full bg-white/10 text-white backdrop-blur-md border border-white/20 text-sm font-medium hover:bg-white/20 transition">
-              Our Services
+          <div style={{ display: "flex", gap: "12px" }}>
+            <button className="btn btn-primary">Book appointment</button>
+            <button
+              className="btn"
+              style={{ background: "rgba(255,255,255,0.9)", color: "#1b2a2e", border: "1px solid rgba(255,255,255,0.3)" }}
+            >
+              Our services
             </button>
           </div>
         </div>
 
-        {/* HERO */}
-        <div className="flex flex-col items-center justify-center text-center mt-20">
-
-          <h2 className="text-white/70 text-sm tracking-[0.3em] uppercase mb-3">
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center", marginTop: "100px" }}>
+          <h2 style={{ color: "rgba(255,255,255,0.75)", fontSize: "13px", letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: "12px" }}>
             Healthcare redefined
           </h2>
 
-          <h1 className="text-white text-5xl md:text-7xl font-bold leading-tight">
+          <h1 style={{ color: "#fff", fontSize: "56px", fontWeight: 600, lineHeight: 1.2, margin: 0 }}>
             Compassion.
             <br />
             Innovation.
-            <span className="text-blue-400"> Care.</span>
+            <span style={{ color: "#7fd4b8" }}> Care.</span>
           </h1>
 
-          {/* Typing text */}
-          <p className="mt-6 text-white/70 max-w-xl text-sm md:text-base min-h-[3rem]">
+          <p style={{ marginTop: "24px", color: "rgba(255,255,255,0.8)", maxWidth: "560px", fontSize: "15px", minHeight: "3rem" }}>
             {typedText}
-            <span className="animate-pulse">|</span>
+            <span style={{ opacity: 0.7 }}>|</span>
           </p>
 
-          <button className="mt-8 px-8 py-3 rounded-full bg-blue-600 text-white font-medium shadow-lg hover:bg-blue-700 hover:scale-105 transition">
-            Get Started
+          <button className="btn btn-primary" style={{ marginTop: "16px", padding: "12px 28px" }}>
+            Get started
           </button>
         </div>
       </div>

@@ -1,90 +1,43 @@
-import React from "react";
-
 const Contact = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-950 via-indigo-950 to-black text-white px-6 py-20">
-
-      {/* HERO */}
-      <div className="text-center mb-16">
-        <h1 className="text-5xl font-bold">Contact Us</h1>
-        <p className="text-white/60 mt-4 max-w-2xl mx-auto">
-          Have questions about our insurance plans, services, or hospital support?
-          We’re here to help you 24/7.
-        </p>
+    <div className="page">
+      <div className="page-hero">
+        <h1>Contact us</h1>
+        <p>Have questions about our insurance plans, services, or hospital support? We're here to help you 24/7.</p>
       </div>
 
-      {/* CONTACT SECTION */}
-      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10">
-
-        {/* LEFT INFO */}
-        <div className="space-y-6">
-
-          <div className="bg-white/10 border border-white/20 rounded-2xl p-6 backdrop-blur-xl">
-            <h2 className="text-xl font-semibold text-blue-300">📍 Location</h2>
-            <p className="text-white/70 mt-2">
-              Nairobi Medical Center, Kenya
-            </p>
+      <div style={{ maxWidth: "1000px", margin: "0 auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "24px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+          <div className="card">
+            <h3>Location</h3>
+            <p>Nairobi Medical Center, Kenya</p>
           </div>
-
-          <div className="bg-white/10 border border-white/20 rounded-2xl p-6 backdrop-blur-xl">
-            <h2 className="text-xl font-semibold text-blue-300">📞 Phone</h2>
-            <p className="text-white/70 mt-2">
-              +254 700 123 456
-            </p>
+          <div className="card">
+            <h3>Phone</h3>
+            <p>+254 700 123 456</p>
           </div>
-
-          <div className="bg-white/10 border border-white/20 rounded-2xl p-6 backdrop-blur-xl">
-            <h2 className="text-xl font-semibold text-blue-300">📧 Email</h2>
-            <p className="text-white/70 mt-2">
-              support@healthcare.com
-            </p>
+          <div className="card">
+            <h3>Email</h3>
+            <p>support@healthcare.com</p>
           </div>
-
         </div>
 
-        {/* RIGHT FORM */}
-        <div className="bg-white/10 border border-white/20 rounded-2xl p-8 backdrop-blur-xl">
-
-          <h2 className="text-2xl font-bold mb-6">Send a Message</h2>
-
-          <form className="space-y-4">
-
-            <input
-              type="text"
-              placeholder="Your Name"
-              className="w-full p-3 rounded-lg bg-black/30 border border-white/20 outline-none focus:border-blue-400"
-            />
-
-            <input
-              type="email"
-              placeholder="Your Email"
-              className="w-full p-3 rounded-lg bg-black/30 border border-white/20 outline-none focus:border-blue-400"
-            />
-
-            <textarea
-              placeholder="Your Message"
-              rows="5"
-              className="w-full p-3 rounded-lg bg-black/30 border border-white/20 outline-none focus:border-blue-400"
-            />
-
-            <button
-              type="submit"
-              className="w-full py-3 bg-blue-500 hover:bg-blue-600 rounded-lg font-semibold transition"
-            >
-              Send Message
+        <div className="card">
+          <h3 style={{ fontSize: "20px", marginBottom: "16px" }}>Send a message</h3>
+          <form style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+            <input type="text" placeholder="Your name" className="field" />
+            <input type="email" placeholder="Your email" className="field" />
+            <textarea placeholder="Your message" rows="5" className="field" />
+            <button type="submit" className="btn btn-primary" style={{ justifyContent: "center" }}>
+              Send message
             </button>
-
           </form>
-
         </div>
-
       </div>
 
-      {/* FOOTER NOTE */}
-      <div className="text-center mt-28 text-white/40 text-sm">
+      <div style={{ textAlign: "center", marginTop: "96px", color: "var(--text-muted)", fontSize: "13px" }}>
         © 2026 Healthcare Support — We respond within minutes.
       </div>
-
     </div>
   );
 };
