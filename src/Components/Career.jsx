@@ -81,7 +81,7 @@ const Career = () => {
       </div>
 
       <div style={{ textAlign: "center", marginTop: "96px", color: "var(--text-muted)", fontSize: "13px" }}>
-        © 2026 Hospital Careers — Caring for lives, building futures.
+        © 2026 Hospital web — Caring for lives, building futures.
       </div>
     </div>
   );

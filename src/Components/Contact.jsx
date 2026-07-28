@@ -36,7 +36,7 @@ const Contact = () => {
       </div>
 
       <div style={{ textAlign: "center", marginTop: "96px", color: "var(--text-muted)", fontSize: "13px" }}>
-        © 2026 Healthcare Support — We respond within minutes.
+        © 2026 Hospital web — Caring for lives, building futures.
       </div>
     </div>
   );
